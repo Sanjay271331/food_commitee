@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment files — NEVER commit these
+.env
+.env.local
+.env.production
+
+# Mock data (regenerated on first run)
+.data/
+
+# Misc
+*.log
+.DS_Store
+Thumbs.db

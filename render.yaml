@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: food-checkin
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    numInstances: 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: SHEETS_BACKEND
+        sync: false
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_EMAIL
+        sync: false
+      - key: GOOGLE_PRIVATE_KEY
+        sync: false
+      - key: ORGANIZER_PIN
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: BARCODE_SECRET
+        sync: false
+      - key: EVENT_TIMEZONE
+        value: Asia/Kolkata
+      - key: BARCODE_PREFIX
+        value: NGB2
+      - key: SHEET_REFRESH_MS
+        value: "8000"
+      - key: SHEET_FLUSH_MS
+        value: "1200"
