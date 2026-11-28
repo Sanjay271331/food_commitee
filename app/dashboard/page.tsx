@@ -41,11 +41,11 @@ export default async function DashboardPage() {
             Welcome, {fname}.
           </h1>
           <div className="flex flex-wrap gap-2 mb-3">
-            <span className="pill bg-white text-gray-700">
-              {data.participant.participantId}
+            <span className="pill bg-white text-gray-700 font-medium">
+              Domain: {data.participant.domainId}
             </span>
-            <span className="pill bg-white text-gray-700">
-              {data.participant.domainId}
+            <span className="pill bg-white text-gray-700 font-medium">
+              {data.team.name}
             </span>
           </div>
           <span className="pill bg-[#243B42]/10 text-[#243B42]">

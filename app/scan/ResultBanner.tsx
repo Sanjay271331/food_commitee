@@ -83,7 +83,7 @@ export function ResultBanner({ result }: Props) {
         <>
           <p className="text-2xl font-bold text-gray-900 mb-1">{result.participant.name}</p>
           <p className="text-sm text-gray-600 mb-2">
-            {result.participant.teamName} · {result.participant.participantId}
+            {result.participant.teamName} · Domain: {result.participant.domainId}
           </p>
         </>
       )}

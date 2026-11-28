@@ -62,7 +62,7 @@ export async function downloadPassAsJpeg({
 
   ctx.fillStyle = '#334155';
   ctx.font = '600 18px system-ui, -apple-system, sans-serif';
-  const subText = `ID: ${participantId}   •   Domain: ${domainId || 'N/A'}   •   Team: ${teamName || 'N/A'}`;
+  const subText = `Domain: ${domainId || 'N/A'}   •   Team: ${teamName || 'N/A'}`;
   ctx.fillText(subText, width / 2, 286);
 
   // 6. Code128 Barcode
@@ -126,7 +126,8 @@ export async function downloadPassAsJpeg({
   // 9. Export as JPEG Photo
   const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
   const a = document.createElement('a');
-  a.download = `Pass-${participantId.replace(/[^A-Za-z0-9_-]/g, '')}.jpg`;
+  const safeName = (name || domainId || 'EventPass').replace(/[^A-Za-z0-9_-]/g, '_');
+  a.download = `Pass-${safeName}.jpg`;
   a.href = dataUrl;
   document.body.appendChild(a);
   a.click();

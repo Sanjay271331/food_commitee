@@ -269,9 +269,9 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
           <p className="micro-label mb-3">MANUAL VERIFICATION</p>
           <div className="flex gap-2">
             <input
-              aria-label="Participant ID or name"
+              aria-label="Search by name"
               className="field-input flex-1"
-              placeholder="Participant ID or name"
+              placeholder="Search by participant name"
               value={manualInput}
               onChange={e => { setManualInput(e.target.value); setLookupResults(null); }}
               onKeyDown={e => e.key === 'Enter' && handleManualVerify()}
@@ -300,7 +300,7 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
                   style={{ minHeight: 44 }}
                 >
                   <span className="font-medium text-sm">{p.name}</span>
-                  <span className="text-xs text-gray-500 ml-2">{p.teamName} · {p.participantId}</span>
+                  <span className="text-xs text-gray-500 ml-2">{p.teamName}</span>
                 </button>
               ))}
             </div>
