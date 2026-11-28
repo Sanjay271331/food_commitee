@@ -769,6 +769,20 @@ class NGB2Store {
         }
       }
 
+      // Positional recovery: if an organizer cleared a member's name in row 1, recover their slot by team index
+      members.forEach((m, idx) => {
+        const mPid = normId(m.participantId);
+        if (!usedPids.has(mPid)) {
+          const defaultCol = idx + 1;
+          const currentCell = normName(row[defaultCol] ?? '');
+          if (!currentCell) {
+            memberCols.set(mPid, defaultCol);
+            usedPids.add(mPid);
+            maxCol = Math.max(maxCol, defaultCol);
+          }
+        }
+      });
+
       const mealRows = new Map<number, number>();
       let maxBlockRow = r;
       for (let dr = 1; dr <= 6; dr++) {
@@ -932,8 +946,8 @@ class NGB2Store {
       const team = this.foodTeams.get(teamKey);
 
       if (team) {
-        // Add participant to their existing team block's next free column
-        const col = team.nextCol++;
+        // Use recovered position or assign next free column
+        const col = team.memberCols.get(pid) ?? team.nextCol++;
         team.memberCols.set(pid, col);
         const meals = new Map<number, boolean>();
         for (let bn = 1; bn <= 6; bn++) meals.set(bn, false);

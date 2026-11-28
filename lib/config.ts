@@ -18,7 +18,7 @@ export const CONFIG = {
   BARCODE_SECRET: env('BARCODE_SECRET'),
   EVENT_TIMEZONE: env('EVENT_TIMEZONE', 'Asia/Kolkata'),
   BARCODE_PREFIX: env('BARCODE_PREFIX', 'NGB2'),
-  SHEET_REFRESH_MS: parseInt(env('SHEET_REFRESH_MS', '8000'), 10),
+  SHEET_REFRESH_MS: parseInt(env('SHEET_REFRESH_MS', '5000'), 10),
   SHEET_FLUSH_MS: parseInt(env('SHEET_FLUSH_MS', '1200'), 10),
 };
 
