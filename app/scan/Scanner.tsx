@@ -254,13 +254,6 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
                 <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
               </svg>
             </button>
-            <button
-              onClick={() => setShowList(true)}
-              className="text-xs font-medium text-[#243B42] hover:underline px-2"
-              style={{ minHeight: 44 }}
-            >
-              View List
-            </button>
           </div>
         </div>
 
@@ -343,8 +336,6 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
           )}
         </div>
       </div>
-
-      {showList && <ListDrawer onClose={() => setShowList(false)} />}
     </main>
   );
 }
