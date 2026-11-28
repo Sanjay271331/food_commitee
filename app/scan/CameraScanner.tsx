@@ -151,17 +151,18 @@ export function CameraScanner({ onDetect, paused }: Props) {
         muted
       />
 
-      {/* Scan frame overlay */}
+      {/* Scan frame overlay (Square for QR) */}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"
         style={{ borderRadius: '12px' }}
       >
         <div
           style={{
-            width: '68%',
-            height: '45%',
+            width: '60%',
+            maxWidth: 220,
+            aspectRatio: '1 / 1',
             border: '2px solid rgba(255,255,255,0.85)',
-            borderRadius: 10,
+            borderRadius: 16,
             boxShadow: '0 0 0 999px rgba(0,0,0,0.35)',
           }}
         />

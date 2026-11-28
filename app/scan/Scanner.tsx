@@ -47,6 +47,13 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
     } catch {}
   }, []);
 
+  const handleNext = useCallback(() => {
+    if (bannerTimerRef.current) clearTimeout(bannerTimerRef.current);
+    setResult(null);
+    holdUntilRef.current = 0;
+    lastCodeRef.current = '';
+  }, []);
+
   useEffect(() => {
     const t = setInterval(fetchStats, 10000);
     return () => clearInterval(t);
@@ -134,6 +141,7 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
       const results = data.results ?? [];
       if (results.length === 1) {
         await scan({ participantId: results[0].participantId });
+        setManualInput('');
       } else if (results.length > 1) {
         setLookupResults(results);
       } else {
@@ -260,7 +268,7 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
         </div>
 
         {/* Result banner */}
-        {result && <ResultBanner result={result} />}
+        {result && <ResultBanner result={result} onNext={handleNext} />}
 
         {/* Manual verification */}
         <div className="card p-4">
@@ -293,7 +301,7 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
               {lookupResults.map(p => (
                 <button
                   key={p.participantId}
-                  onClick={() => { setLookupResults(null); scan({ participantId: p.participantId }); }}
+                  onClick={() => { setLookupResults(null); setManualInput(''); scan({ participantId: p.participantId }); }}
                   className="text-left p-3 rounded-xl border border-gray-200 hover:border-[#243B42] transition-colors"
                   style={{ minHeight: 44 }}
                 >

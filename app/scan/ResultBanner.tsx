@@ -15,6 +15,7 @@ export interface VerifyResultPayload {
 
 interface Props {
   result: VerifyResultPayload;
+  onNext?: () => void;
 }
 
 const COLORS = {
@@ -23,7 +24,7 @@ const COLORS = {
   amber: { bg: '#FEF3C7', text: '#D97706', border: '#D97706' },
 };
 
-export function ResultBanner({ result }: Props) {
+export function ResultBanner({ result, onNext }: Props) {
   const audioCtx = useRef<AudioContext | null>(null);
 
   useEffect(() => {
@@ -87,9 +88,23 @@ export function ResultBanner({ result }: Props) {
           </p>
         </>
       )}
-      <p className="text-sm font-medium" style={{ color: c.text }}>
+      <p className="text-sm font-medium mb-3" style={{ color: c.text }}>
         {result.detail}
       </p>
+
+      {onNext && (
+        <button
+          onClick={onNext}
+          className="mt-2 px-6 py-3 rounded-xl text-sm font-bold text-white shadow-md transition-all hover:opacity-90 active:scale-95 cursor-pointer flex items-center justify-center gap-2 w-full max-w-[260px]"
+          style={{
+            background: result.tone === 'green' ? '#16A34A' : result.tone === 'red' ? '#DC2626' : '#D97706',
+            minHeight: 48,
+          }}
+        >
+          <span>Next (Scan Next QR)</span>
+          <span className="text-base">→</span>
+        </button>
+      )}
     </div>
   );
 }
