@@ -126,8 +126,17 @@ export function CameraScanner({ onDetect, paused }: Props) {
 
   if (error) {
     return (
-      <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm">
-        {error}
+      <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <span className="text-lg">📷</span>
+          <span>{error}</span>
+        </div>
+        <button
+          onClick={() => startScanner(selectedCamera)}
+          className="py-2.5 px-4 rounded-xl bg-[#243B42] text-white text-xs font-semibold w-fit cursor-pointer hover:bg-[#1a2b30] transition-colors"
+        >
+          Enable Camera / Try Again
+        </button>
       </div>
     );
   }
