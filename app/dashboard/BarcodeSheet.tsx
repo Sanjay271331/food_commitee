@@ -1,19 +1,32 @@
 'use client';
 // app/dashboard/BarcodeSheet.tsx
 import { useEffect, useRef, useState } from 'react';
+import { downloadPassAsJpeg } from '@/lib/downloadPass';
 
 interface Props {
   barcode: string;
   name: string;
   participantId: string;
+  teamName?: string;
+  domainId?: string;
   onClose: () => void;
 }
 
-export function BarcodeSheet({ barcode, name, participantId, onClose }: Props) {
+export function BarcodeSheet({ barcode, name, participantId, teamName, domainId, onClose }: Props) {
   const barcodeRef = useRef<HTMLDivElement>(null);
   const qrRef = useRef<HTMLDivElement>(null);
   const [showQr, setShowQr] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const wakeLockRef = useRef<WakeLockSentinel | null>(null);
+
+  const handleDownload = async () => {
+    try {
+      setDownloading(true);
+      await downloadPassAsJpeg({ barcode, name, participantId, teamName, domainId });
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   // Request Screen Wake Lock while open and release on close
   useEffect(() => {
@@ -101,6 +114,20 @@ export function BarcodeSheet({ barcode, name, participantId, onClose }: Props) {
         <p className="text-xs text-gray-500 font-mono break-all text-center">{barcode}</p>
 
         <p className="text-sm text-amber-600 font-medium">☀ Turn your screen brightness up</p>
+
+        <button
+          onClick={handleDownload}
+          disabled={downloading}
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#243B42] text-white font-semibold text-sm shadow hover:bg-[#1a2b30] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+          style={{ minHeight: 48 }}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          {downloading ? 'Generating Photo…' : 'Save to Gallery (JPEG Photo)'}
+        </button>
 
         <button
           onClick={() => setShowQr(v => !v)}

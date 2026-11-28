@@ -98,6 +98,8 @@ export default async function DashboardPage() {
               barcode={data.barcode}
               name={data.participant.memberName}
               participantId={data.participant.participantId}
+              teamName={data.team.name}
+              domainId={data.participant.domainId}
             />
           </div>
         </div>
