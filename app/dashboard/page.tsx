@@ -42,7 +42,7 @@ export default async function DashboardPage() {
           </h1>
           <div className="flex flex-wrap gap-2 mb-3">
             <span className="pill bg-white text-gray-700 font-medium">
-              Domain: {data.participant.domainId}
+              Domain ID: {data.participant.domainId}
             </span>
             <span className="pill bg-white text-gray-700 font-medium">
               {data.team.name}
@@ -59,8 +59,8 @@ export default async function DashboardPage() {
           <div className="card p-6">
             <div className="flex items-center justify-between mb-4">
               <p className="micro-label">YOUR TEAM</p>
-              <span className="pill bg-gray-100 text-gray-600 text-xs">
-                {data.team.maskedCode}
+              <span className="pill bg-gray-100 text-gray-700 text-xs font-semibold">
+                Domain ID: {data.participant.domainId}
               </span>
             </div>
             <h2 className="font-serif text-3xl text-[#243B42] mb-1">{data.team.name}</h2>

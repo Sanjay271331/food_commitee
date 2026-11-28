@@ -62,7 +62,7 @@ export async function downloadPassAsJpeg({
 
   ctx.fillStyle = '#334155';
   ctx.font = '600 18px system-ui, -apple-system, sans-serif';
-  const subText = `Domain: ${domainId || 'N/A'}   •   Team: ${teamName || 'N/A'}`;
+  const subText = `Domain ID: ${domainId || 'N/A'}   •   Team: ${teamName || 'N/A'}`;
   ctx.fillText(subText, width / 2, 281);
 
   // 6. Code128 Barcode
