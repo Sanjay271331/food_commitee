@@ -254,7 +254,7 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
               {paused ? '▶ Resume' : '⏸ Pause'}
             </button>
             <span className="text-xs text-gray-500">
-              {paused ? 'Scanner paused' : 'Point camera at barcode'}
+              {paused ? 'Scanner paused' : 'Point camera at QR code'}
             </span>
           </div>
         </div>

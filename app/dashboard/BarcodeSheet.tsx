@@ -43,24 +43,19 @@ export function BarcodeSheet({ barcode, name, participantId, teamName, domainId,
     };
   }, []);
 
-  // Render Code128 SVG (fills ~90% of screen width, height 120px, quiet zone >= 10 modules, displayValue: false)
+  // Render QR Code SVG
   useEffect(() => {
     if (!barcodeRef.current) return;
-    import('jsbarcode').then(({ default: JsBarcode }) => {
-      if (!barcodeRef.current) return;
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      barcodeRef.current.innerHTML = '';
-      barcodeRef.current.appendChild(svg);
-      JsBarcode(svg, barcode, {
-        format: 'CODE128',
-        height: 120,
-        displayValue: false,
-        margin: 20, // 10 modules at width=2
-        width: 2.2,
-      });
-      svg.style.width = '100%';
-      svg.style.height = 'auto';
-      svg.style.maxHeight = '180px';
+    import('qrcode').then((QRCode) => {
+      QRCode.default.toString(barcode, { type: 'svg', margin: 2, width: 280 })
+        .then((svgText: string) => {
+          if (!barcodeRef.current) return;
+          const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+          const svgEl = doc.documentElement;
+          svgEl.setAttribute('style', 'width: 260px; height: 260px;');
+          barcodeRef.current.innerHTML = '';
+          barcodeRef.current.appendChild(svgEl);
+        }).catch(() => {});
     }).catch(() => {});
   }, [barcode]);
 

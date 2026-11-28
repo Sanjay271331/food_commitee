@@ -88,7 +88,7 @@ export default async function DashboardPage() {
           <div className="card p-6 flex flex-col justify-between">
             <div>
               <p className="micro-label mb-1">CHECK-IN & VERIFICATION</p>
-              <h2 className="text-xl font-semibold text-[#243B42] mb-4">My Barcode</h2>
+              <h2 className="text-xl font-semibold text-[#243B42] mb-4">My QR Pass</h2>
             </div>
             <DashboardClient
               action="barcode"

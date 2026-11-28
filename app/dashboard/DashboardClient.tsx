@@ -49,7 +49,7 @@ export function DashboardClient({ action, barcode, name, participantId, teamName
     <>
       <div className="flex flex-col sm:flex-row gap-3 w-full">
         <Button onClick={() => setShowBarcode(true)} className="flex-1">
-          View Barcode
+          View QR Code
         </Button>
         <Button
           variant="outline"

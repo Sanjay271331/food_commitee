@@ -14,7 +14,7 @@ export async function downloadPassAsJpeg({
   domainId?: string;
 }): Promise<void> {
   const width = 800;
-  const height = 700;
+  const height = 820;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -65,50 +65,45 @@ export async function downloadPassAsJpeg({
   const subText = `Domain ID: ${domainId || 'N/A'}   •   Team: ${teamName || 'N/A'}`;
   ctx.fillText(subText, width / 2, 281);
 
-  // 6. Code128 Barcode
-  const { default: JsBarcode } = await import('jsbarcode');
-  const barcodeCanvas = document.createElement('canvas');
-  JsBarcode(barcodeCanvas, barcode, {
-    format: 'CODE128',
-    height: 140,
-    width: 3,
-    displayValue: false,
-    margin: 10,
-    background: '#FFFFFF',
-    lineColor: '#000000',
+  // 6. QR Code
+  const QRCode = (await import('qrcode')).default;
+  const qrCanvas = document.createElement('canvas');
+  await QRCode.toCanvas(qrCanvas, barcode, {
+    width: 300,
+    margin: 2,
+    color: {
+      dark: '#000000',
+      light: '#FFFFFF',
+    },
   });
+  ctx.drawImage(qrCanvas, (width - 300) / 2, 325, 300, 300);
 
-  const bcWidth = Math.min(680, barcodeCanvas.width);
-  const bcHeight = 140;
-  const bcX = (width - bcWidth) / 2;
-  ctx.drawImage(barcodeCanvas, bcX, 330, bcWidth, bcHeight);
-
-  // Barcode string
+  // Code string
   ctx.fillStyle = '#475569';
-  ctx.font = 'bold 20px monospace';
-  ctx.fillText(barcode, width / 2, 505);
+  ctx.font = 'bold 18px monospace';
+  ctx.fillText(barcode, width / 2, 650);
 
   // Divider
   ctx.strokeStyle = '#E2E8F0';
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(80, 535);
-  ctx.lineTo(width - 80, 535);
+  ctx.moveTo(80, 675);
+  ctx.lineTo(width - 80, 675);
   ctx.stroke();
 
   // 7. Instructions
   ctx.fillStyle = '#64748B';
   ctx.font = '16px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Present this pass at Entry & Meal Verification Counters', width / 2, 575);
+  ctx.fillText('Present this pass at Entry & Meal Verification Counters', width / 2, 715);
 
   ctx.fillStyle = '#B45309';
-  ctx.font = '600 16px system-ui, -apple-system, sans-serif';
-  ctx.fillText('☀ Set phone screen to full brightness before scanning', width / 2, 610);
+  ctx.font = '600 15px system-ui, -apple-system, sans-serif';
+  ctx.fillText('☀ Set phone screen to full brightness before scanning', width / 2, 745);
 
   // Footer seal
   ctx.fillStyle = '#94A3B8';
   ctx.font = '13px system-ui, -apple-system, sans-serif';
-  ctx.fillText(`Pass generated for event verification • NextGen`, width / 2, 650);
+  ctx.fillText(`Pass generated for event verification • NextGen`, width / 2, 780);
 
   // 8. Export as JPEG Photo
   const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
