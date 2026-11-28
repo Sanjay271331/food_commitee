@@ -27,7 +27,7 @@ const BANNER_MS = 3000;
 export function Scanner({ initialStats, configErrors = [] }: Props) {
   const router = useRouter();
   const [stats, setStats] = useState<Stats>(initialStats);
-  const [mode, setMode] = useState<'auto' | 'checkin'>('auto');
+  const mode = 'auto';
   const [paused, setPaused] = useState(false);
   const [result, setResult] = useState<VerifyResultPayload | null>(null);
   const [showList, setShowList] = useState(false);
@@ -41,14 +41,6 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
   const bannerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inFlightRef = useRef(false);
   const scanCounterRef = useRef(0);
-
-  // Hydrate scanner mode from localStorage (only allowed localStorage usage)
-  useEffect(() => {
-    const saved = localStorage.getItem('ngb_scan_mode');
-    if (saved === 'checkin' || saved === 'auto') {
-      setMode(saved);
-    }
-  }, []);
 
   const fetchStats = useCallback(async () => {
     try {
@@ -181,11 +173,6 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
 
   const isLive = stats.lastSyncAt && (Date.now() - new Date(stats.lastSyncAt).getTime()) < 30000;
 
-  const setModeAndSave = (m: 'auto' | 'checkin') => {
-    setMode(m);
-    localStorage.setItem('ngb_scan_mode', m);
-  };
-
   return (
     <main
       className="min-h-dvh"
@@ -255,22 +242,6 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
               </svg>
             </button>
           </div>
-        </div>
-
-        {/* Mode switch */}
-        <div className="card p-1 flex">
-          {(['auto', 'checkin'] as const).map(m => (
-            <button
-              key={m}
-              onClick={() => setModeAndSave(m)}
-              className={`flex-1 py-2 rounded-xl text-sm font-medium transition-colors ${
-                mode === m ? 'bg-[#243B42] text-white' : 'text-gray-600 hover:text-[#243B42]'
-              }`}
-              style={{ minHeight: 44 }}
-            >
-              {m === 'auto' ? 'Check-in + Meal' : 'Check-in only'}
-            </button>
-          ))}
         </div>
 
         {/* Camera */}
