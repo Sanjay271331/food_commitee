@@ -14,8 +14,6 @@ interface Props {
 
 export function BarcodeSheet({ barcode, name, participantId, teamName, domainId, onClose }: Props) {
   const barcodeRef = useRef<HTMLDivElement>(null);
-  const qrRef = useRef<HTMLDivElement>(null);
-  const [showQr, setShowQr] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const wakeLockRef = useRef<WakeLockSentinel | null>(null);
 
@@ -45,9 +43,9 @@ export function BarcodeSheet({ barcode, name, participantId, teamName, domainId,
     };
   }, []);
 
-  // Render Code128 SVG (fills ~90% of screen width, height 110px, quiet zone >= 10 modules, displayValue: false)
+  // Render Code128 SVG (fills ~90% of screen width, height 120px, quiet zone >= 10 modules, displayValue: false)
   useEffect(() => {
-    if (showQr || !barcodeRef.current) return;
+    if (!barcodeRef.current) return;
     import('jsbarcode').then(({ default: JsBarcode }) => {
       if (!barcodeRef.current) return;
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -55,32 +53,16 @@ export function BarcodeSheet({ barcode, name, participantId, teamName, domainId,
       barcodeRef.current.appendChild(svg);
       JsBarcode(svg, barcode, {
         format: 'CODE128',
-        height: 110,
+        height: 120,
         displayValue: false,
         margin: 20, // 10 modules at width=2
-        width: 2,
+        width: 2.2,
       });
       svg.style.width = '100%';
       svg.style.height = 'auto';
-      svg.style.maxHeight = '160px';
+      svg.style.maxHeight = '180px';
     }).catch(() => {});
-  }, [barcode, showQr]);
-
-  // Render QR fallback as SVG output
-  useEffect(() => {
-    if (!showQr || !qrRef.current) return;
-    import('qrcode').then((QRCode) => {
-      QRCode.default.toString(barcode, { type: 'svg', margin: 2, width: 260 })
-        .then((svgText: string) => {
-          if (!qrRef.current) return;
-          const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
-          const svgEl = doc.documentElement;
-          svgEl.setAttribute('style', 'width: 240px; height: 240px;');
-          qrRef.current.innerHTML = '';
-          qrRef.current.appendChild(svgEl);
-        }).catch(() => {});
-    }).catch(() => {});
-  }, [showQr, barcode]);
+  }, [barcode]);
 
   return (
     <div
@@ -107,11 +89,7 @@ export function BarcodeSheet({ barcode, name, participantId, teamName, domainId,
           </p>
         </div>
 
-        {!showQr ? (
-          <div ref={barcodeRef} className="w-full flex items-center justify-center bg-white" />
-        ) : (
-          <div ref={qrRef} className="flex items-center justify-center bg-white" />
-        )}
+        <div ref={barcodeRef} className="w-full flex items-center justify-center bg-white py-2" />
 
         <p className="text-xs text-gray-500 font-mono break-all text-center">{barcode}</p>
 
@@ -129,14 +107,6 @@ export function BarcodeSheet({ barcode, name, participantId, teamName, domainId,
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
           {downloading ? 'Generating Photo…' : 'Save to Gallery (JPEG Photo)'}
-        </button>
-
-        <button
-          onClick={() => setShowQr(v => !v)}
-          className="text-sm text-[#243B42] underline font-medium px-4"
-          style={{ minHeight: 44 }}
-        >
-          {showQr ? 'Show Barcode instead' : 'Show QR instead'}
         </button>
       </div>
     </div>

@@ -4,7 +4,6 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { CameraScanner } from './CameraScanner';
 import { ResultBanner, VerifyResultPayload } from './ResultBanner';
-import { ListDrawer } from './ListDrawer';
 
 interface Stats {
   present: number;
@@ -30,7 +29,6 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
   const mode = 'auto';
   const [paused, setPaused] = useState(false);
   const [result, setResult] = useState<VerifyResultPayload | null>(null);
-  const [showList, setShowList] = useState(false);
   const [manualInput, setManualInput] = useState('');
   const [manualLoading, setManualLoading] = useState(false);
   const [lookupResults, setLookupResults] = useState<{ participantId: string; name: string; teamName: string }[] | null>(null);
@@ -256,7 +254,7 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
               {paused ? '▶ Resume' : '⏸ Pause'}
             </button>
             <span className="text-xs text-gray-500">
-              {paused ? 'Scanner paused' : 'Point camera at barcode or QR'}
+              {paused ? 'Scanner paused' : 'Point camera at barcode'}
             </span>
           </div>
         </div>

@@ -43,13 +43,13 @@ export function CameraScanner({ onDetect, paused }: Props) {
     }
 
     try {
-      // 1. Check native BarcodeDetector support for BOTH code_128 and qr_code
+      // 1. Check native BarcodeDetector support for code_128
       let useNative = false;
       if (typeof BarcodeDetector !== 'undefined') {
         try {
           const formats = await BarcodeDetector.getSupportedFormats();
-          if (formats.includes('code_128') && formats.includes('qr_code')) {
-            detectorRef.current = new BarcodeDetector({ formats: ['code_128', 'qr_code'] });
+          if (formats.includes('code_128')) {
+            detectorRef.current = new BarcodeDetector({ formats: ['code_128'] });
             useNative = true;
           }
         } catch {}
@@ -90,14 +90,14 @@ export function CameraScanner({ onDetect, paused }: Props) {
         };
         animRef.current = requestAnimationFrame(tick);
       } else if (videoRef.current) {
-        // Fallback: @zxing/browser with CODE_128 + QR_CODE + TRY_HARDER
+        // Fallback: @zxing/browser with CODE_128 + TRY_HARDER
         const [{ BrowserMultiFormatReader }, { DecodeHintType, BarcodeFormat }] = await Promise.all([
           import('@zxing/browser'),
           import('@zxing/library'),
         ]);
         if (!streamRef.current || !videoRef.current) return;
         const hints = new Map();
-        hints.set(DecodeHintType.POSSIBLE_FORMATS, [BarcodeFormat.CODE_128, BarcodeFormat.QR_CODE]);
+        hints.set(DecodeHintType.POSSIBLE_FORMATS, [BarcodeFormat.CODE_128]);
         hints.set(DecodeHintType.TRY_HARDER, true);
         const reader = new BrowserMultiFormatReader(hints);
         const controls = await reader.decodeFromStream(streamRef.current, videoRef.current, (result) => {
