@@ -88,10 +88,7 @@ export default async function DashboardPage() {
           <div className="card p-6 flex flex-col justify-between">
             <div>
               <p className="micro-label mb-1">CHECK-IN & VERIFICATION</p>
-              <h2 className="text-xl font-semibold text-[#243B42] mb-1">My Barcode</h2>
-              <p className="text-gray-500 text-sm mb-5">
-                Use your barcode for check-in, meals and event verification.
-              </p>
+              <h2 className="text-xl font-semibold text-[#243B42] mb-4">My Barcode</h2>
             </div>
             <DashboardClient
               action="barcode"
