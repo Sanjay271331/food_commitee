@@ -189,6 +189,12 @@ class NGB2Store {
   public activeBreak: number | null = null;
   public breakConflict = false;
   private breaksEmpty = false;
+  public sheetOrganizerPin: string | null = null;
+  private hasOrganizerPinInBreaks = false;
+
+  public getOrganizerPin(): string {
+    return (this.sheetOrganizerPin && this.sheetOrganizerPin.trim()) || CONFIG.ORGANIZER_PIN || '123456';
+  }
 
   // Food
   private foodByPid = new Map<string, FoodRecord>();
@@ -694,6 +700,31 @@ class NGB2Store {
     this.breaksEmpty = rows.length === 0 || rows.every(r => r.every(c => !c?.trim()));
     if (rows.length === 0) return;
 
+    // Look for Organizer PIN in the Breaks tab
+    this.hasOrganizerPinInBreaks = false;
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = 0; c < (rows[r]?.length ?? 0); c++) {
+        const rawCell = (rows[r][c] ?? '').trim().toLowerCase();
+        if (
+          rawCell === 'organizer pin' ||
+          rawCell === 'organizer pin:' ||
+          rawCell === 'organizer password' ||
+          rawCell === 'organizer password:' ||
+          rawCell === 'admin pin' ||
+          rawCell === 'pin' ||
+          rawCell === 'password'
+        ) {
+          this.hasOrganizerPinInBreaks = true;
+          const nextVal = (rows[r]?.[c + 1] ?? '').trim();
+          const belowVal = (rows[r + 1]?.[c] ?? '').trim();
+          const found = nextVal || belowVal;
+          if (found) {
+            this.sheetOrganizerPin = found;
+          }
+        }
+      }
+    }
+
     const breakCells: { r: number; c: number; n: number }[] = [];
     const rowCounts = new Map<number, number>();
     for (let r = 0; r < rows.length; r++) {
@@ -914,16 +945,25 @@ class NGB2Store {
       }
     }
 
-    // 3. Breaks default layout
+    // 3. Breaks default layout & Organizer PIN row
     if (this.breaksEmpty) {
       writes.push({
         range: `${quoteTab(TABS.BREAKS)}!A1`,
         values: [
           ['Break 1', 'Break 2', 'Break 3', 'Break 4', 'Break 5', 'Break 6'],
           ['0', '0', '0', '0', '0', '0'],
+          ['', '', '', '', '', ''],
+          ['Organizer PIN', CONFIG.ORGANIZER_PIN || '123456'],
         ],
       });
       this.breaksEmpty = false;
+      this.hasOrganizerPinInBreaks = true;
+    } else if (!this.hasOrganizerPinInBreaks) {
+      writes.push({
+        range: `${quoteTab(TABS.BREAKS)}!A4:B4`,
+        values: [['Organizer PIN', CONFIG.ORGANIZER_PIN || '123456']],
+      });
+      this.hasOrganizerPinInBreaks = true;
     }
 
     // 4. Food Status blocks and missing member columns

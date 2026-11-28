@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { setOrganizerCookie, checkPin } from '@/lib/session';
 import { rateLimits } from '@/lib/ratelimit';
+import { getStore } from '@/lib/store';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -20,7 +21,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'PIN required' }, { status: 400 });
   }
 
-  if (!checkPin(pin)) {
+  const store = getStore();
+  const activePin = store.getOrganizerPin();
+
+  if (!checkPin(pin, activePin)) {
     rateLimits.orgPin.increment(ip);
     return NextResponse.json({ error: 'Incorrect PIN' }, { status: 401 });
   }

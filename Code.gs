@@ -4,6 +4,8 @@
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Event Controls')
+    .addItem('Change Organizer PIN / Password...', 'changeOrganizerPin')
+    .addSeparator()
     .addItem('Convert Wide Registration (1 Team/Row) to Data Tab', 'convertWideToData')
     .addItem('Initialize Data Tab Headers', 'initDataHeaders')
     .addSeparator()
@@ -18,6 +20,26 @@ function onOpen() {
     .addSeparator()
     .addItem('Clear Meal for Participant (by ID)...', 'clearMealForParticipant')
     .addToUi();
+}
+
+function changeOrganizerPin() {
+  var ui = SpreadsheetApp.getUi();
+  var prompt = ui.prompt('Change Organizer PIN', 'Enter the new Organizer PIN / Password (e.g. 123456):', ui.ButtonSet.OK_CANCEL);
+  if (prompt.getSelectedButton() === ui.Button.OK) {
+    var newPin = prompt.getResponseText().trim();
+    if (!newPin || newPin.length < 4) {
+      ui.alert('PIN must be at least 4 characters.');
+      return;
+    }
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName('Breaks');
+    if (!sheet) {
+      sheet = ss.insertSheet('Breaks');
+    }
+    sheet.getRange('A4').setValue('Organizer PIN');
+    sheet.getRange('B4').setValue(newPin);
+    ui.alert('Organizer PIN updated to: ' + newPin + '\n\nThe scanner will automatically accept this new PIN within ~5 seconds.');
+  }
 }
 
 function initDataHeaders() {

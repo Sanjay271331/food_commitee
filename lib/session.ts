@@ -96,12 +96,12 @@ export async function requireOrganizer(): Promise<OrganizerPayload> {
   return sess;
 }
 
-/** Compare organizer PIN using timing-safe compare */
-export function checkPin(provided: string): boolean {
-  const expected = CONFIG.ORGANIZER_PIN;
+/** Compare organizer PIN using timing-safe compare (supports PIN from Google Sheet or env) */
+export function checkPin(provided: string, overridePin?: string | null): boolean {
+  const expected = (overridePin && overridePin.trim()) || CONFIG.ORGANIZER_PIN;
   if (!expected) return false;
-  const a = createHash('sha256').update(provided).digest();
-  const b = createHash('sha256').update(expected).digest();
+  const a = createHash('sha256').update(provided.trim()).digest();
+  const b = createHash('sha256').update(expected.trim()).digest();
   if (a.length !== b.length) return false;
   return timingSafeEqual(a, b);
 }
