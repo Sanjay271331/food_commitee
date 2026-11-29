@@ -37,8 +37,19 @@ export default async function DashboardPage() {
         {/* Hero */}
         <div className="mb-8">
           <p className="micro-label mb-1">PARTICIPANT DASHBOARD</p>
-          <h1 className="font-serif text-[#1C4040] mb-4" style={{ fontSize: 'clamp(36px,8vw,52px)', lineHeight: 1.05 }}>
-            Welcome, {fname}.
+          <h1 className="mb-4" style={{ lineHeight: 1.05 }}>
+            <span
+              className="block text-[#1C4040]"
+              style={{ fontSize: 'clamp(36px,8vw,52px)', fontFamily: 'InterVariable, Inter, system-ui, sans-serif', fontWeight: 700 }}
+            >
+              Welcome,
+            </span>
+            <span
+              className="block text-[#1C4040]"
+              style={{ fontSize: 'clamp(36px,8vw,52px)', fontFamily: '"Cormorant Garamond", Georgia, serif', fontWeight: 500, fontStyle: 'italic' }}
+            >
+              {fname}.
+            </span>
           </h1>
           <div className="flex flex-wrap gap-2 mb-3">
             <span className="pill bg-white text-[#1C4040] font-semibold">

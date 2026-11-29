@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import '@fontsource/instrument-serif';
 import '@fontsource-variable/inter';
+import '@fontsource/cormorant-garamond/500-italic.css';
 import './globals.css';
 
 export const metadata: Metadata = {
