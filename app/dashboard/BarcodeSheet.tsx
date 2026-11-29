@@ -77,7 +77,7 @@ export function BarcodeSheet({ barcode, name, participantId, teamName, domainId,
 
       <div className="w-[90vw] max-w-[440px] flex flex-col items-center gap-6">
         <div className="text-center">
-          <p className="micro-label mb-1">CHECK-IN & VERIFICATION</p>
+          <p className="micro-label mb-1">FOOD COUPON QR</p>
           <h2 className="text-2xl font-semibold text-[#243B42]">{name}</h2>
           <p className="text-gray-500 text-sm font-medium">
             {teamName ? `${teamName}` : ''}{domainId ? ` · Domain ID: ${domainId}` : ''}
