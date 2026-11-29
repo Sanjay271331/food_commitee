@@ -182,13 +182,13 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
   return (
     <main
       className="min-h-dvh"
-      style={{ background: 'linear-gradient(135deg, #E8F1F2 0%, #F4F8F8 100%)' }}
+      style={{ background: 'var(--color-page-bg)' }}
     >
       <div className="max-w-[440px] mx-auto px-4 py-4 flex flex-col gap-4">
         {/* Top bar */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-[#243B42] text-sm">NEXTGEN SCANNER</span>
+            <span className="font-bold text-[#1C4040] text-sm tracking-wide">NEXTGEN SCANNER</span>
             <span
               className="w-2 h-2 rounded-full inline-block"
               style={{ background: isLive ? '#16A34A' : '#D97706' }}
@@ -199,7 +199,7 @@ export function Scanner({ initialStats, configErrors = [] }: Props) {
           </div>
           <button
             onClick={handleLogout}
-            className="text-sm text-gray-600 hover:text-[#243B42] font-medium px-2"
+            className="text-sm text-[#4A7070] hover:text-[#1C4040] font-medium px-2"
             style={{ minHeight: 44 }}
           >
             Log out

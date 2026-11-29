@@ -23,12 +23,12 @@ export default async function DashboardPage() {
   return (
     <main
       className="min-h-dvh"
-      style={{ background: 'linear-gradient(135deg, #F7E6DC 0%, #FAF3EE 100%)' }}
+      style={{ background: 'var(--color-page-bg)' }}
     >
       <div className="max-w-[960px] mx-auto px-4 py-6">
         {/* Top bar */}
         <div className="flex items-center justify-between mb-8">
-          <span className="pill bg-[#243B42] text-white border-transparent text-xs">
+          <span className="pill text-xs font-semibold" style={{ background: '#1C4040', color: '#fff', border: 'none' }}>
             • PARTICIPANT
           </span>
           <DashboardClient action="logout" />
@@ -37,18 +37,18 @@ export default async function DashboardPage() {
         {/* Hero */}
         <div className="mb-8">
           <p className="micro-label mb-1">PARTICIPANT DASHBOARD</p>
-          <h1 className="font-serif text-[44px] sm:text-[56px] leading-[1.05] text-[#243B42] mb-4">
+          <h1 className="font-serif text-[#1C4040] mb-4" style={{ fontSize: 'clamp(36px,8vw,52px)', lineHeight: 1.05 }}>
             Welcome, {fname}.
           </h1>
           <div className="flex flex-wrap gap-2 mb-3">
-            <span className="pill bg-white text-gray-700 font-medium">
+            <span className="pill bg-white text-[#1C4040] font-semibold">
               Domain ID: {data.participant.domainId}
             </span>
-            <span className="pill bg-white text-gray-700 font-medium">
+            <span className="pill bg-white text-[#1C4040] font-medium">
               {data.team.name}
             </span>
           </div>
-          <span className="pill bg-[#243B42]/10 text-[#243B42]">
+          <span className="pill bg-[#1C4040]/10 text-[#1C4040]">
             • NextGen — Building Tomorrow, Today
           </span>
         </div>
@@ -63,8 +63,8 @@ export default async function DashboardPage() {
                 Domain ID: {data.participant.domainId}
               </span>
             </div>
-            <h2 className="font-serif text-3xl text-[#243B42] mb-1">{data.team.name}</h2>
-            <p className="text-gray-500 text-sm mb-4">
+            <h2 className="font-serif text-3xl text-[#1C4040] mb-1">{data.team.name}</h2>
+            <p className="text-[#4A7070] text-sm mb-4">
               You&apos;re signed in as <strong>{data.participant.memberName}</strong> · {data.team.members.length} members
             </p>
             <div className="flex flex-col gap-2">
@@ -72,12 +72,12 @@ export default async function DashboardPage() {
                 <div key={i} className="flex items-center gap-3 min-h-[44px]">
                   <div
                     className="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
-                    style={{ background: '#243B42', minWidth: 36, minHeight: 36 }}
+                    style={{ background: '#1C4040', minWidth: 36, minHeight: 36 }}
                   >
                     {m.name.charAt(0).toUpperCase()}
                   </div>
                   <span className="text-sm font-medium flex-1">{m.name}</span>
-                  {m.isYou && <span className="pill bg-[#243B42] text-white text-xs border-transparent">You</span>}
+                  {m.isYou && <span className="pill text-xs" style={{ background: '#1C4040', color: '#fff', border: 'none' }}>You</span>}
                   {m.role === 'Leader' && <span className="pill bg-amber-100 text-amber-800 text-xs">Leader</span>}
                 </div>
               ))}
@@ -88,7 +88,7 @@ export default async function DashboardPage() {
           <div className="card p-6 flex flex-col justify-between">
             <div>
               <p className="micro-label mb-1">CHECK-IN & VERIFICATION</p>
-              <h2 className="text-xl font-semibold text-[#243B42] mb-4">My QR Pass</h2>
+              <h2 className="text-xl font-semibold text-[#1C4040] mb-4">My QR Pass</h2>
             </div>
             <DashboardClient
               action="barcode"

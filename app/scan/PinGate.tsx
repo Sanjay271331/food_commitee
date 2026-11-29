@@ -41,13 +41,13 @@ export function PinGate({ configErrors = [] }: Props) {
   return (
     <main
       className="min-h-dvh flex flex-col items-center justify-center p-4"
-      style={{ background: 'linear-gradient(135deg, #E8F1F2 0%, #F4F8F8 100%)' }}
+      style={{ background: 'var(--color-page-bg)' }}
     >
       <div className="w-full max-w-[440px]">
         {/* Top bar */}
         <div className="flex items-center justify-between mb-8">
-          <span className="font-semibold text-[#243B42] text-sm">NEXTGEN BUILDATHON</span>
-          <span className="pill bg-[#243B42] text-white border-transparent text-xs">Organizer Desk</span>
+          <span className="font-bold text-[#1C4040] text-sm tracking-wide">NEXTGEN BUILDATHON</span>
+          <span className="pill text-xs font-semibold" style={{ background: '#1C4040', color: '#fff', border: 'none' }}>Organizer Desk</span>
         </div>
 
         {configErrors.length > 0 && (
@@ -60,8 +60,8 @@ export function PinGate({ configErrors = [] }: Props) {
         )}
 
         <div className="card p-8">
-          <p className="micro-label mb-2">BARCODE VERIFICATION SCANNER</p>
-          <h1 className="text-2xl font-semibold text-[#243B42] mb-6">Organizer access</h1>
+          <p className="micro-label mb-2">QR VERIFICATION SCANNER</p>
+          <h1 className="text-2xl font-semibold text-[#1C4040] mb-6">Organizer access</h1>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <PasswordField
@@ -84,7 +84,7 @@ export function PinGate({ configErrors = [] }: Props) {
           </form>
 
           <div className="mt-4 text-center">
-            <a href="/" className="text-sm text-gray-500 hover:text-[#243B42] inline-flex items-center min-h-[44px]">
+            <a href="/" className="text-sm text-[#4A7070] hover:text-[#1C4040] inline-flex items-center min-h-[44px]">
               ← Back to Participant Sign in
             </a>
           </div>

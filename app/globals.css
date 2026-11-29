@@ -1,10 +1,25 @@
 /* app/globals.css */
 @import "tailwindcss";
 
+/* ─── Design token: Mint-Teal theme (matching mockup) ───────────────────────
+   Brand dark  : #1C4040  (deep teal — buttons, headings, nav text)
+   Brand darker: #153030  (hover state)
+   Page bg     : #D6ECEC  (light mint — full-page background)
+   Card bg     : #F5F0E8  (warm cream — card surfaces)
+   Accent teal : #2D6B6B  (italic headings, micro-labels)
+   Micro-label : #4A7070  (uppercase small labels)
+   Field bg    : #FFFFFF  (inputs stay white for contrast)
+   Border      : rgba(28,64,64,0.12)
+   ─────────────────────────────────────────────────────────────────────────── */
+
 @layer base {
   :root {
-    --color-brand-dark: #243B42;
-    --color-brand-darker: #1B2E34;
+    --color-brand-dark: #1C4040;
+    --color-brand-darker: #153030;
+    --color-page-bg: #D6ECEC;
+    --color-card-bg: #F5F0E8;
+    --color-accent: #2D6B6B;
+    --color-micro: #4A7070;
   }
 
   * {
@@ -14,6 +29,7 @@
   body {
     min-height: 100dvh;
     font-family: 'InterVariable', 'Inter', system-ui, sans-serif;
+    background: var(--color-page-bg);
   }
 
   h1, h2, .font-serif {
@@ -23,30 +39,36 @@
 
 @layer components {
   .card {
-    background: #FAF8F5;
+    background: var(--color-card-bg);
     border-radius: 24px;
-    border: 1px solid rgba(0,0,0,0.06);
-    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(36,59,66,.18);
+    border: 1px solid rgba(28,64,64,0.08);
+    box-shadow: 0 1px 2px rgba(28,64,64,.04), 0 12px 32px -12px rgba(28,64,64,.14);
   }
 
   .btn-primary {
-    background: #243B42;
+    background: var(--color-brand-dark);
     color: white;
     border-radius: 9999px;
-    height: 48px;
-    font-weight: 500;
-    transition: background 0.15s;
+    height: 52px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    transition: background 0.15s, transform 0.1s;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
-    padding: 0 24px;
-    min-height: 44px;
+    padding: 0 28px;
+    min-height: 48px;
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: #1B2E34;
+    background: var(--color-brand-darker);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
   }
 
   .btn-primary:disabled {
@@ -55,41 +77,47 @@
   }
 
   .btn-primary:focus-visible {
-    outline: 2px solid #243B42;
+    outline: 2px solid var(--color-brand-dark);
     outline-offset: 2px;
   }
 
   .field-input {
-    height: 48px;
+    height: 52px;
     border-radius: 14px;
-    background: white;
-    border: 1px solid rgba(0,0,0,.10);
+    background: #FFFFFF;
+    border: 1.5px solid rgba(28,64,64,0.15);
     padding: 0 16px;
     width: 100%;
-    font-size: 16px;
-    transition: border-color 0.15s;
+    font-size: 15px;
+    color: #1C4040;
+    transition: border-color 0.15s, box-shadow 0.15s;
     outline: none;
   }
 
+  .field-input::placeholder {
+    color: rgba(28,64,64,0.4);
+  }
+
   .field-input:focus {
-    border-color: #243B42;
+    border-color: var(--color-brand-dark);
+    box-shadow: 0 0 0 3px rgba(28,64,64,0.10);
   }
 
   .micro-label {
     text-transform: uppercase;
     font-size: 11px;
-    letter-spacing: 0.08em;
-    color: #6B7B80;
-    font-weight: 500;
+    letter-spacing: 0.10em;
+    color: var(--color-micro);
+    font-weight: 600;
   }
 
   .pill {
     display: inline-flex;
     align-items: center;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 9999px;
     font-size: 12px;
     font-weight: 500;
-    border: 1px solid rgba(0,0,0,0.08);
+    border: 1px solid rgba(28,64,64,0.12);
   }
 }
