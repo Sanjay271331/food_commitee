@@ -78,7 +78,7 @@ export function BarcodeSheet({ barcode, name, participantId, teamName, domainId,
       <div className="w-[90vw] max-w-[440px] flex flex-col items-center gap-6">
         <div className="text-center">
           <p className="micro-label mb-1">FOOD COUPON QR</p>
-          <h2 className="text-2xl font-semibold text-[#243B42]">{name}</h2>
+          <h2 className="text-2xl font-semibold text-[#1C4040]">{name}</h2>
           <p className="text-gray-500 text-sm font-medium">
             {teamName ? `${teamName}` : ''}{domainId ? ` · Domain ID: ${domainId}` : ''}
           </p>
@@ -93,7 +93,7 @@ export function BarcodeSheet({ barcode, name, participantId, teamName, domainId,
         <button
           onClick={handleDownload}
           disabled={downloading}
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#243B42] text-white font-semibold text-sm shadow hover:bg-[#1a2b30] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1C4040] text-white font-semibold text-sm shadow hover:bg-[#153030] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
           style={{ minHeight: 48 }}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">

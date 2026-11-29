@@ -48,7 +48,7 @@ export default async function DashboardPage() {
               className="block text-[#1C4040]"
               style={{ fontSize: 'clamp(36px,8vw,52px)', fontFamily: '"Cormorant Garamond", Georgia, serif', fontWeight: 500, fontStyle: 'italic' }}
             >
-              {fname}.
+              {data.participant.memberName}
             </span>
           </h1>
           <div className="flex flex-wrap gap-2 mb-3">
@@ -98,7 +98,7 @@ export default async function DashboardPage() {
           {/* Pass card */}
           <div className="card p-6 flex flex-col justify-between">
             <div>
-              <p className="micro-label mb-1">CHECK-IN & VERIFICATION</p>
+              <p className="micro-label mb-1">FOOD COUPON & VERIFICATION</p>
               <h2 className="text-xl font-semibold text-[#1C4040] mb-4">My QR Pass</h2>
             </div>
             <DashboardClient

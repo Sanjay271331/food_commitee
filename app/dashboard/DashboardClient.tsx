@@ -39,7 +39,7 @@ export function DashboardClient({ action, barcode, name, participantId, teamName
 
   if (action === 'logout') {
     return (
-      <Button variant="outline" onClick={handleLogout} loading={loading} className="text-sm text-[#243B42]">
+      <Button variant="outline" onClick={handleLogout} loading={loading} className="text-sm text-[#1C4040] border-[#1C4040]/30 hover:border-[#1C4040]">
         Log out
       </Button>
     );
@@ -55,7 +55,7 @@ export function DashboardClient({ action, barcode, name, participantId, teamName
           variant="outline"
           onClick={handleDirectDownload}
           loading={downloading}
-          className="flex-1 flex items-center justify-center gap-2 text-sm text-[#243B42]"
+          className="flex-1 flex items-center justify-center gap-2 text-sm text-[#1C4040] border-[#1C4040]/30 hover:border-[#1C4040]"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
