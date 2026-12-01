@@ -188,7 +188,6 @@ class NGB2Store {
   // Breaks
   public activeBreak: number | null = null;
   public breakConflict = false;
-  public breakCount = 0;
   private breaksEmpty = false;
   public sheetOrganizerPin: string | null = null;
   private hasOrganizerPinInBreaks = false;
@@ -696,18 +695,10 @@ class NGB2Store {
   }
 
   private _parseBreaks(rows: string[][]): void {
-    const prevActive = this.activeBreak;
-    const prevConflict = this.breakConflict;
-    let nextActive: number | null = null;
-    let nextConflict = false;
-
+    this.activeBreak = null;
+    this.breakConflict = false;
     this.breaksEmpty = rows.length === 0 || rows.every(r => r.every(c => !c?.trim()));
-    if (rows.length === 0) {
-      this.activeBreak = null;
-      this.breakConflict = false;
-      if (prevActive !== null || prevConflict) this.breakCount = 0;
-      return;
-    }
+    if (rows.length === 0) return;
 
     // Look for Organizer PIN in the Breaks tab
     this.hasOrganizerPinInBreaks = false;
@@ -747,31 +738,23 @@ class NGB2Store {
       }
     }
 
-    if (breakCells.length > 0) {
-      // Horizontal if two or more break labels share a row, otherwise vertical
-      const isHorizontal = [...rowCounts.values()].some(cnt => cnt >= 2);
-      const activeBreaks: number[] = [];
+    if (breakCells.length === 0) return;
 
-      for (const { r, c, n } of breakCells) {
-        const val = (isHorizontal ? (rows[r + 1]?.[c] ?? '') : (rows[r]?.[c + 1] ?? '')).trim();
-        if (val === '1' || val.toUpperCase() === 'TRUE') {
-          activeBreaks.push(n);
-        }
-      }
+    // Horizontal if two or more break labels share a row, otherwise vertical
+    const isHorizontal = [...rowCounts.values()].some(cnt => cnt >= 2);
+    const activeBreaks: number[] = [];
 
-      if (activeBreaks.length === 1) {
-        nextActive = activeBreaks[0];
-      } else if (activeBreaks.length > 1) {
-        nextConflict = true;
+    for (const { r, c, n } of breakCells) {
+      const val = (isHorizontal ? (rows[r + 1]?.[c] ?? '') : (rows[r]?.[c + 1] ?? '')).trim();
+      if (val === '1' || val.toUpperCase() === 'TRUE') {
+        activeBreaks.push(n);
       }
     }
 
-    this.activeBreak = nextActive;
-    this.breakConflict = nextConflict;
-
-    // Reset break scan counter to 0 whenever a break is activated, switched, deactivated, or reactivated
-    if (nextActive !== prevActive || nextConflict !== prevConflict) {
-      this.breakCount = 0;
+    if (activeBreaks.length === 1) {
+      this.activeBreak = activeBreaks[0];
+    } else if (activeBreaks.length > 1) {
+      this.breakConflict = true;
     }
   }
 
@@ -1384,7 +1367,6 @@ class NGB2Store {
               this.enqueue(TABS.FOOD, mealRow, food.col, 'YES');
             }
             mealResult = 'redeemed';
-            this.breakCount++;
           }
         } else {
           mealResult = 'none';
@@ -1600,10 +1582,18 @@ class NGB2Store {
       if (r.checkedIn) present++;
     }
 
+    // Count YES entries in Food Status exclusively for the currently active break
+    let breakCount = 0;
+    if (this.activeBreak !== null && !this.breakConflict) {
+      for (const food of this.foodByPid.values()) {
+        if (food.meals.get(this.activeBreak)) breakCount++;
+      }
+    }
+
     const base = {
       present,
       total: this.participants.length,
-      breakCount: this.breakCount,
+      breakCount,
       activeBreak: this.activeBreak,
       breakConflict: this.breakConflict,
       lastSyncAt: this.lastSyncAt?.toISOString() ?? null,
